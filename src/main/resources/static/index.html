@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickServe - Queue Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>QuickServe<span class="dot">.</span></h1>
+            <p>Smart Restaurant Queue Management</p>
+        </header>
+
+        <section class="order-form-section glass-panel">
+            <h2>New Order</h2>
+            <form id="orderForm">
+                <div class="form-row">
+                    <div class="form-group flex-2">
+                        <input type="text" id="customerName" placeholder="Customer Name" required autocomplete="off">
+                    </div>
+                    <div class="form-group flex-3">
+                        <input type="text" id="items" placeholder="Items (e.g., 2x Burger, 1x Cola)" required autocomplete="off">
+                    </div>
+                    <div class="form-group flex-1">
+                        <select id="priority">
+                            <option value="REGULAR">Regular</option>
+                            <option value="HIGH">High (VIP)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary flex-1">Place Order</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="kanban-board">
+            <div class="kanban-col pending-col">
+                <div class="col-header">
+                    <div class="col-title">Pending</div>
+                    <div class="badge pending-badge" id="pendingCount">0</div>
+                </div>
+                <div class="col-body" id="pendingQueue">
+                    <!-- Order cards go here -->
+                </div>
+            </div>
+            
+            <div class="kanban-col preparing-col">
+                <div class="col-header">
+                    <div class="col-title">Preparing</div>
+                    <div class="badge preparing-badge" id="preparingCount">0</div>
+                </div>
+                <div class="col-body" id="preparingQueue">
+                </div>
+            </div>
+            
+            <div class="kanban-col ready-col">
+                <div class="col-header">
+                    <div class="col-title">Ready</div>
+                    <div class="badge ready-badge" id="readyCount">0</div>
+                </div>
+                <div class="col-body" id="readyQueue">
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>
